@@ -36,12 +36,10 @@ def validar_jugada(tablero, texto):
 
 
 def poner_ficha(tablero, casilla, ficha):
-    """Coloca la ficha ('X' u 'O') en la casilla (1-9)."""
     tablero[casilla - 1] = ficha
 
 
 def hay_ganador(tablero, ficha):
-    """Devuelve True si la ficha completó alguna línea."""
     for a, b, c in LINEAS_GANADORAS:
         if tablero[a] == ficha and tablero[b] == ficha and tablero[c] == ficha:
             return True
@@ -49,19 +47,16 @@ def hay_ganador(tablero, ficha):
 
 
 def tablero_lleno(tablero):
-    """Devuelve True si no quedan casillas libres (posible empate)."""
     return " " not in tablero
 
 
 def cambiar_turno(turno):
-    """Devuelve la ficha del siguiente jugador."""
     if turno == "X":
         return "O"
     return "X"
 
 
 def tablero_a_texto(tablero):
-    """Devuelve el tablero como texto de 3 filas, listo para imprimir."""
     filas = []
     for inicio in (0, 3, 6):
         filas.append("|".join(tablero[inicio: inicio + 3]))
