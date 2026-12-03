@@ -28,7 +28,7 @@ el servidor encendido)
 |---|---|---|
 | `juego.py` | Es la parte donde se ejecuta una partida completa de modo local, utilizando todas las funciones y validaciones y siendo funcional. | Terminado |
 | `game_logic.py` | Es la parte encargada de revisar toda la parte lógica y que contiene todas las funciones para el juego final, esta contiene las validaciones, la creación de tablero, la decisión del ganador, las jugadas ganadores, entre otros. Este nos permite tener las funciones en un archivo aparte y poder usarlas en cualquier momento en el código gracias a las funciones. | Terminado |
-| `server.py` | Es el encargado de abrir un socket TCP en el puerto 5000 ("0.0.0.0"), esperará al jugador 2, controla los turnos, valida las jugadas recibidas, verifica si hay ganador o empate y envia el estado actualizado al cliente | Terminado |
+| `server.py` | Abre un socket TCP en el puerto 5000 (`0.0.0.0`), espera al Jugador 2, controla los turnos en red importando las funciones de `gamelogicp1.py` para validar jugadas, verificar ganador o empate, y envía el estado actualizado del tablero al cliente. | Terminado |
 | `client.py` | Se conecta al servidor mediante una dirección IP asignada y mediante el puerto, envía el nombre del jugador 2 y continua con el programa según la configuración del servidor, recibe el tablero actualizado por parte del servidor y envía la casilla seleccionada cuando es su turno para que un nuevo tablero actualizado pueda ser recibido por el servidor. | Terminado |
 | `diseno/` | Diagramas `.rap` de la Fase 2 | Subido |
 
@@ -97,5 +97,5 @@ citados en la sección «Créditos».
 
 ## Uso de IA (Servidor)
 *  **Herramienta:** Gemini IA.
-*  **Para qué se usó:** Estructura el envío y recepción del mensaje TCP ("send" y "recv") y las pausas ("time.sleep").
+* **Para qué se usó:** Adaptar el flujo de mensajes TCP (`send` y `recv`) y las pausas (`time.sleep`) en `server.py` integrando las funciones modulares de `gamelogicp1.py`.
 *  **Qué revisamos:** Probamos la conexión en consola y adaptamos las variables ("t", "gana", "jugadas") al código base del equipo. 
