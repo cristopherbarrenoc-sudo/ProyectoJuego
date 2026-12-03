@@ -11,7 +11,6 @@ LINEAS_GANADORAS = [
 
 
 def crear_tablero():
-    """Devuelve un tablero vacío: lista de 9 espacios."""
     return [" "] * 9
 
 
