@@ -118,12 +118,20 @@ citados en la sección «Créditos».
 
 ## Créditos
 
-| Recurso (código, librería, imagen…) | Autor o fuente | Dónde se usa | Licencia |
-|---|---|---|---|
-| Pygame | Comunidad de Pygame (originalmente Pete Shinners) | Ventana gráfica, menú de selección de modo(local/en linea) y tablero | LGPL |
-| Socket | Python Software Foundation (biblioteca estándar de Python) | Conexión cliente-servidor y envío de jugadas en el modo en línea | PSF License |
-| Threading | Python Software Foundation (biblioteca estándar de Python) | Recepción de datos de red en segundo plano sin congelar la ventana gráfica | PSF License |
-| Time | Python Software Foundation (biblioteca estándar de Python) | Pausas breves (time.sleep(0.1)) en server.py para evitar que los paquetes consecutivos de tablero y fin de partida se concatenen en el buffer TCP | PSF License |
+| Recurso (código, librería, imagen...) | Autor o fuente | Dónde se usa | Licencia |
+| :--- | :--- | :--- | :--- |
+| **Pygame** | Comunidad de Pygame (originalmente Pete Shinners) | Ventana gráfica, menú de selección de modo/colores, tablero, eventos de mouse/teclado, fuentes y efectos de sonido (`pygame.mixer`) en `menu.py`, `interfaz.py` e `interfaz_2.py` | LGPL |
+| **Socket** | Python Software Foundation (biblioteca estándar de Python) | Conexión TCP cliente-servidor y envío/recepción de nombres y jugadas en red en `interfaz.py`, `interfaz_2.py`, `trecliente.py` y `server.py` | PSF License |
+| **Threading** | Python Software Foundation (biblioteca estándar de Python) | Ejecución de la lógica de red (`manejar_red`) en un hilo secundario en segundo plano para no congelar la interfaz gráfica en `interfaz.py` e `interfaz_2.py` | PSF License |
+| **Sys** | Python Software Foundation (biblioteca estándar de Python) | Lectura de argumentos de línea de comandos (`sys.argv`), ruta del intérprete (`sys.executable`) y cierre de ejecución (`sys.exit()`) en `menu.py`, `interfaz.py`, `interfaz_2.py` y `trecliente.py` | PSF License |
+| **Subprocess** | Python Software Foundation (biblioteca estándar de Python) | Lanzamiento de `interfaz.py` como proceso hijo desde `menu.py` al iniciar una partida local o multijugador | PSF License |
+| **Math** | Python Software Foundation (biblioteca estándar de Python) | Cálculo de ondas senoidales (`math.sin`, `math.pi`) para generar los tonos de sonido en memoria en `interfaz_2.py` | PSF License |
+| **Array** | Python Software Foundation (biblioteca estándar de Python) | Creación de arreglos de muestras de audio (`array.array("h")`) para los efectos de sonido sintetizados en `interfaz_2.py` | PSF License |
+| **Time** | Python Software Foundation (biblioteca estándar de Python) | Pausas breves (`time.sleep(0.1)`) en `server.py` para evitar que los mensajes consecutivos por red se junten en el buffer TCP | PSF License |
+| **game_logic** | Autoría propia del proyecto (`game_logic.py`) | Reglas del juego, creación y formato de tablero, validación de nombres y jugadas, detección de ganador/empate y cambio de turno en `menu.py`, `interfaz.py`, `interfaz_2.py`, `juego.py`, `trecliente.py` y `server.py` | Propia / Proyecto académico |
+| **interfaz** | Autoría propia del proyecto (`interfaz.py`) | Inicio de la ventana gráfica de partida local desde `juego.py` | Propia / Proyecto académico |
+| **menu** | Autoría propia del proyecto (`menu.py`) | Apertura del menú gráfico inicial al ejecutar `juego.py` | Propia / Proyecto académico |
+
 ### Uso de IA
 
 <!-- Si no usaron IA, escriban: «No se usaron herramientas de IA». -->
