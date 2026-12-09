@@ -57,11 +57,16 @@ el servidor encendido)
 - Se agregó 'time.sleep(0.1)' en el servidor para que los dos mensajes seguidos no lleguen juntos al momento de que los datos o el mensaje llegue a la otra cmputadora.
 - Conectamos el 'server.py' y el 'cliente.py' para que logren entenderse mediante mensajes fijos: usamos "Tablero" para que se mande el tablero, "tu_turno" para avisarle al cliente que le toca jugar, "Flipante" para mencionar que la jugada fue válida, un mensjae de error en caso que la casilla sea incorrecta y "Fin" junto al resultado cuando la partida se de por finalizada.
 - Se modificó 'game_logic.py': a este se le cambió gran parte del código para asignarle funciones, las cuales van a ser utilizadas dentro del juego final, a este archivo se le utiliza como un lugar para guardar las funciones que necesitaremos para la ejecución correcta de nuestro juego, es por ello que a partir de este se realiza el juego.py
+
+## Cambios de la fase 4
+- 'game_logic.py': Se le asignó todas las funciones que posteriormente se utilizaran en menu.py, interfaz.py y juego.py, en este archivo ahora se realiza toda la parte lógica del juego.
+- 'juego.py': Se modificó el archivo para que simplemente con un import de game_logic.py se pueda llamar a las funciones y el código no sea tan extenso y se pueda modificar más fácil.
+- 'server.py': Se modificó su código implementando las funciones de game_logic.py y de juego.py
+- 'cliente.py': Se modificó el código implementando las funciones de game_logic.py y de juego.py
+
 ## Cambios de la fase 5
 
 ## Pruebas y Calidad
-
-### Plan y resultados de pruebas
 
 ### Plan y resultado de pruebas
 
