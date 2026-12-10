@@ -1,0 +1,63 @@
+LINEAS_GANADORAS = [
+    (0, 1, 2),
+    (3, 4, 5),
+    (6, 7, 8),
+    (0, 3, 6),
+    (1, 4, 7),
+    (2, 5, 8),
+    (0, 4, 8),
+    (2, 4, 6),
+]
+
+
+def crear_tablero():
+    return [" "] * 9
+
+
+def validar_nombre(nombre):
+    nombre = nombre.strip()
+    if nombre.isdigit():
+        raise ValueError("Introduzca caracteres válidos (letras)")
+    if not (1 <= len(nombre) <= 15):
+        raise ValueError("Cantidad inválida de caracteres (1 a 15)")
+    return nombre
+
+
+def validar_jugada(tablero, texto):
+    texto = texto.strip()
+    if not texto.isdigit():
+        raise ValueError("Ingrese un número")
+    casilla = int(texto)
+    if casilla < 1 or casilla > 9:
+        raise ValueError("La casilla está fuera de rango (1-9)")
+    if tablero[casilla - 1] != " ":
+        raise ValueError("La casilla está ocupada")
+    return casilla
+
+
+def poner_ficha(tablero, casilla, ficha):
+    tablero[casilla - 1] = ficha
+
+
+def hay_ganador(tablero, ficha):
+    for a, b, c in LINEAS_GANADORAS:
+        if tablero[a] == ficha and tablero[b] == ficha and tablero[c] == ficha:
+            return True
+    return False
+
+
+def tablero_lleno(tablero):
+    return " " not in tablero
+
+
+def cambiar_turno(turno):
+    if turno == "X":
+        return "O"
+    return "X"
+
+
+def tablero_a_texto(tablero):
+    filas = []
+    for inicio in (0, 3, 6):
+        filas.append("|".join(tablero[inicio : inicio + 3]))
+    return "\n".join(filas)
