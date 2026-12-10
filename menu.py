@@ -16,7 +16,7 @@ RESALTADO = (76, 201, 240)
 ACTIVO = (80, 200, 120)
 ERROR_COLOR = (255, 92, 92)
 
-# Opciones de colores de fichas: [nombre, color_X, color_O]
+
 OPCIONES_COLOR = [
     ["Rojo y Azul", (255, 92, 92), (76, 201, 240)],
     ["Amarillo y Verde", (250, 204, 21), (74, 222, 128)],
@@ -30,14 +30,14 @@ fuente_titulo = pygame.font.SysFont("arial", 42, bold=True)
 fuente_sub = pygame.font.SysFont("arial", 22, bold=True)
 fuente_texto = pygame.font.SysFont("arial", 20)
 
-pantalla_actual = "inicio"  # "inicio", "config_local", "config_red"
-modo_juego = ""  # "local", "multijugador"
-rol_red = "servidor"  # "servidor", "cliente"
+pantalla_actual = "inicio"
+modo_juego = ""
+rol_red = "servidor"
 
 nombre_j1 = "Jugador 1"
 nombre_j2 = "Jugador 2"
-campo_activo = "j1"  # "j1", "j2"
-indice_color = 0  # 0 = Rojo y Azul, 1 = Amarillo y Verde
+campo_activo = "j1"
+indice_color = 0
 mensaje_aviso = ""
 
 btn_local = pygame.Rect(150, 230, 300, 60)
