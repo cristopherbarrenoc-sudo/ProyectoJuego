@@ -111,6 +111,7 @@ tradujimos un diagrama a código).
 
 [https://youtu.be/B0fSurpast4] (una partida completa con una jugada inválida y la explicación de dos funciones de game_logic.py. Participan todos los integrantes.)
 
+[https://youtu.be/i-vZVoNl4Hohttps://youtu.be/i-vZVoNl4Ho] (Muestra el juego funcionando: una partida completa en modo local con jugadas inválidas y sus mensajes, y la partida en red entre las dos máquinas virtuales.)
 ## Licencia
 
 Este proyecto se distribuye bajo la licencia [MIT]. El texto completo está en el archivo `LICENSE`.
