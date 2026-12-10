@@ -27,7 +27,7 @@ def crear_tono(frecuencia, duracion_seg, volumen=0.35, sample_rate=44100):
 def iniciar_juego_grafico(
     nombres=None,
     colores=((255, 92, 92), (76, 201, 240)),
-    rol=None,  # None = Local | "X" = Servidor | "O" = Cliente
+    rol=None,
     host="192.168.50.10",
 ):
     pygame.init()
@@ -36,7 +36,7 @@ def iniciar_juego_grafico(
     try:
         pygame.mixer.init(frequency=44100, size=-16, channels=1)
         sonido_ficha = crear_tono(520, 0.08, volumen=0.30)
-        # Pequeño acorde ascendente para victoria
+        
         n1 = crear_tono(523.25, 0.12, volumen=0.35)  # C5
         n2 = crear_tono(659.25, 0.12, volumen=0.35)  # E5
         n3 = crear_tono(783.99, 0.25, volumen=0.40)  # G5
@@ -80,7 +80,7 @@ def iniciar_juego_grafico(
     turno = "X"
     terminado = False
     ganador_info = None
-    conectado = rol is None  # En modo local empieza conectado inmediatamente
+    conectado = rol is None  
     sock = None
     mensaje = (
         f"Turno de {nombres_limpios[turno]} ({turno})"
@@ -88,7 +88,7 @@ def iniciar_juego_grafico(
         else "Conectando..."
     )
 
-    # --- LÓGICA DE RED (Solo se activa si rol es "X" u "O") ---
+    
     def manejar_red():
         nonlocal sock, conectado, turno, terminado, mensaje, ganador_info
         srv = None
@@ -164,7 +164,7 @@ def iniciar_juego_grafico(
     if rol is not None:
         threading.Thread(target=manejar_red, daemon=True).start()
 
-    # --- BUCLE PRINCIPAL DE LA INTERFAZ ---
+    
     corriendo = True
     while corriendo:
         for evento in pygame.event.get():
@@ -173,7 +173,7 @@ def iniciar_juego_grafico(
             ):
                 corriendo = False
 
-            # Reiniciar con 'R' (solo permitido en modo local)
+            
             if (
                 evento.type == pygame.KEYDOWN
                 and evento.key == pygame.K_r
@@ -185,7 +185,7 @@ def iniciar_juego_grafico(
                 ganador_info = None
                 mensaje = f"Turno de {nombres_limpios[turno]} ({turno})"
 
-            # Verifica si puede hacer clic (en red exige que turno == rol)
+            
             puede_jugar = conectado and not terminado and (rol is None or turno == rol)
 
             if (
@@ -207,7 +207,7 @@ def iniciar_juego_grafico(
                         if sonido_ficha:
                             sonido_ficha.play()
 
-                        # Si estamos en red, enviamos la casilla al rival
+                        
                         if rol is not None and sock:
                             try:
                                 sock.sendall(str(casilla_valida).encode())
@@ -279,7 +279,7 @@ def iniciar_juego_grafico(
                     ),
                 )
 
-        # Cartel grande en pantalla cuando hay ganador o empate
+        
         if terminado and ganador_info:
             capa_oscura = pygame.Surface((ANCHO, ALTO_TABLERO), pygame.SRCALPHA)
             capa_oscura.fill((10, 14, 22, 185))
@@ -321,7 +321,7 @@ def iniciar_juego_grafico(
 
 
 if __name__ == "__main__":
-    # Argumentos: python interfaz.py "NombreX" "NombreO" "paleta" ["X"|"O"] ["IP"]
+    
     arg_n_x = sys.argv[1] if len(sys.argv) > 1 else "Jugador 1"
     arg_n_o = sys.argv[2] if len(sys.argv) > 2 else "Jugador 2"
     arg_paleta = sys.argv[3] if len(sys.argv) > 3 else "rojo_azul"
