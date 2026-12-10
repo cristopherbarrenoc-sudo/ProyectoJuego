@@ -65,6 +65,9 @@ el servidor encendido)
 - 'cliente.py': Se modificó el código implementando las funciones de game_logic.py y de juego.py
 
 ## Cambios de la fase 5
+- 'juego.py': Se realizo una inerfaz y un menu para que se ejecute en juego.py
+- Se creo 'menu.py': Este contiene el código para la ejecución del menú, en el cual podremos seleccionar el nombre, modo de juego y color de fichas.
+- Se creó 'interfaz.py': Contiene el código para la interfaz gráfica del juego, incluyendo sonidos para saber que la acción se ejecutó y muestra un cartel el ganador o el empate.
 
 ## Pruebas y Calidad
 
